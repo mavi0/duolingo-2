@@ -3,6 +3,10 @@ set -euo pipefail
 
 LESSONS="${LESSONS:-1}"
 LESSONS="${LESSONS%%.*}"
+if ! [[ "$LESSONS" =~ ^[0-9]+$ ]] || ((LESSONS < 1)); then
+	echo "❌ LESSONS must be a positive integer, got: $LESSONS" >&2
+	exit 1
+fi
 JWT="${DUOLINGO_JWT:-}"
 
 if [[ -z "$JWT" ]]; then
@@ -45,5 +49,10 @@ for ((i = 0; i < LESSONS; i++)); do
 	rm -f "$BODY"
 	XP=$((XP + $(jq .xpGain <<<"$RESULT")))
 done
+
+if ((XP <= 0)); then
+	echo "❌ No XP gained" >&2
+	exit 1
+fi
 
 echo "🎉 You won $XP XP"
