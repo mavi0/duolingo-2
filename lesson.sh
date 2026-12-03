@@ -2,6 +2,7 @@
 set -euo pipefail
 
 LESSONS="${LESSONS:-1}"
+LESSONS="${LESSONS%%.*}"
 JWT="${DUOLINGO_JWT:-}"
 
 if [[ -z "$JWT" ]]; then
